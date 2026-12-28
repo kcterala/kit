@@ -54,6 +54,21 @@ kit ip        # Display your public IP
 kit ip -c     # Copy IP to clipboard
 ```
 
+### Google Cloud PAM grant
+```bash
+kit pam --project my-uat-project
+kit pam --project my-uat-project --entitlement uat-admin --duration 7200s
+```
+Run it once your Privileged Access Manager request is approved. It checks every 10 seconds (up to 5
+minutes) for an entitlement you can request, then starts a grant with `gcloud pam grants create`,
+so you don't have to watch the console while the entitlement shows up. Requires `gcloud`, signed in
+with `gcloud auth login`.
+
+Defaults can live in `~/.config/kit/brief.env`: `KIT_PAM_PROJECT_ID`, `KIT_PAM_ENTITLEMENT_ID`
+(otherwise the first available entitlement is used), `KIT_PAM_DURATION` (default `3600s`),
+`KIT_PAM_JUSTIFICATION`, and `KIT_PAM_LOCATION` (default `global`). Flags override them;
+`--timeout` and `--interval` tune the wait in seconds.
+
 ### Setup agent conventions
 ```bash
 kit setup agents
